@@ -1,7 +1,8 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
-    "source": "$HOME/.config/fastfetch/logo.txt",
+    // "source": "$HOME/.config/fastfetch/logo.txt",
+    "source": "$HOME/.config/fastfetch/cat.png",
     "color": {
       "1": "black",
       "2": "red",

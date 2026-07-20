@@ -19,6 +19,6 @@
     "group/audio",
     "group/brightness",
     "bluetooth",
-    "network",
+    "network", 
   ]
 }

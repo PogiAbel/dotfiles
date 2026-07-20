@@ -79,8 +79,7 @@
   "format-disabled": "{icon}",
   "interval": 5,
   "tooltip-format": "{essid}\t{gwaddr}",
-  "on-click": "rfkill toggle wifi",
-  "on-click-right": "nm-connection-editor",
+  "on-click": "orbit toggle --tab wifi",
   "tooltip": true,
   "max-length": 20
 },
@@ -95,8 +94,7 @@
   "tooltip-format": "{device_enumerate}",
   "tooltip-format-enumerate-connected": "{device_address}",
   "tooltip-format-enumerate-connected-battery": "{device_address} | Battery: {device_battery_percentage}%",
-  "on-click": "rfkill toggle bluetooth",
-  "on-click-right": "blueman-manager"
+  "on-click": "orbit toggle --tab bluetooth",
 },
 "pulseaudio#microphone": {
   "format": "{format_source}",
@@ -178,5 +176,12 @@
 	"critical-threshold": 80,
 	"format-critical": "{temperatureC}°C",
 	"format": "{temperatureC}°C"
+},
+"custom/orbit": {
+    "exec": "orbit waybar-status",
+    "return-type": "json",
+    "interval": 10,
+    "on-click": "orbit toggle top-right",
+    "format": "󱗿"
 }
 }
