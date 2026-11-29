@@ -13,8 +13,8 @@ on-touch=invoke-default-action
 
 # [ STYLE OPTIONS ]
 font= JetBrainsMono Nerd Font 10
-background-color=#030E14
-text-color=#A9B7BD
+background-color=#1E1E2E
+text-color=#CDD6F4
 
 width=320
 height=240
@@ -23,7 +23,7 @@ margin=10
 outer-margin=0
 padding=16
 
-border-color=#A28F94
+border-color=#89B4FA
 border-size=2
 border-radius=0
 
@@ -40,16 +40,21 @@ anchor=top-right
 default-timeout=5000
 ignore-timeout=0
 
+# While a quickshell bar menu is open (Popups.qml), keep notifications out of its way.
+# Placed before the app sections so Volume/Brightness/Microphone keep their own anchor.
+[mode=bar-menu]
+anchor=bottom-right
+
 [app-name=Volume]
 anchor=bottom-center
 text-alignment=center
 width=200
 height=60
 border-size=20
-border-color=#030D12
-background-color=#ECE9EA
-text-color=#A9B7BD
-progress-color=source #A28F94
+border-color=#1B1B29
+background-color=#E7F0FE
+text-color=#CDD6F4
+progress-color=source #89B4FA
 outer-margin=0, 0, 30, 0
 margin=10
 padding=2
@@ -64,10 +69,10 @@ text-alignment=center
 width=200
 height=60
 border-size=20
-border-color=#030D12
-background-color=#41606D
-text-color=#A9B7BD
-progress-color=source #A28F94
+border-color=#1B1B29
+background-color=#F38BA8
+text-color=#CDD6F4
+progress-color=source #89B4FA
 outer-margin=0, 0, 30, 0
 margin=10
 padding=2
@@ -85,10 +90,10 @@ text-alignment=center
 width=200
 height=60
 border-size=20
-border-color=#030D12
-background-color=#41606D
-text-color=#A9B7BD
-progress-color=source #9F7178
+border-color=#1B1B29
+background-color=#F38BA8
+text-color=#CDD6F4
+progress-color=source #A6E3A1
 outer-margin=0, 0, 30, 0
 margin=10
 padding=2
@@ -103,10 +108,10 @@ text-alignment=center
 width=200
 height=60
 border-size=20
-border-color=#030D12
-background-color=#FAE2D6
-text-color=#A9B7BD
-progress-color=source #E46D31
+border-color=#1B1B29
+background-color=#FEF9EF
+text-color=#CDD6F4
+progress-color=source #F9E2AF
 outer-margin=0, 0, 30, 0
 margin=10
 padding=2
@@ -124,9 +129,9 @@ layer=overlay
 
 # Critical
 [urgency=critical]
-border-color=#41606D
-background-color=#030E14
-text-color=#A9B7BD
+border-color=#F38BA8
+background-color=#1E1E2E
+text-color=#CDD6F4
 default-timeout=0
 layer=overlay
 

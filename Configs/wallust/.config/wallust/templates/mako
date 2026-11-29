@@ -40,6 +40,11 @@ anchor=top-right
 default-timeout=5000
 ignore-timeout=0
 
+# While a quickshell bar menu is open (Popups.qml), keep notifications out of its way.
+# Placed before the app sections so Volume/Brightness/Microphone keep their own anchor.
+[mode=bar-menu]
+anchor=bottom-right
+
 [app-name=Volume]
 anchor=bottom-center
 text-alignment=center

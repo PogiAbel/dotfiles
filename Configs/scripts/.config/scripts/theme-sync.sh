@@ -610,7 +610,6 @@ run_wallust_theme() {
 
 update_niri_config() {
   local -r niri_config_file="$HOME/.config/niri/config.kdl"
-  local -r qs_config_file="$HOME/.config/quickshell/config.json"
   local -r wallust_colors_file="$HOME/.cache/wallust/colors.json"
 
   if [[ ! -f "$wallust_colors_file" ]]; then
@@ -634,12 +633,6 @@ update_niri_config() {
   sed -i "/focus-ring {/,/}/ s/active-color \".*\"/active-color \"$foreground_color\"/" "$niri_config_file"
   # Only change color within the insert-hint block
   sed -i "/insert-hint {/,/}/ s/color \".*\"/color \"$background_color\"/" "$niri_config_file"
-  if [[ -f "$qs_config_file" ]]; then
-    jq --arg bg "$background_color" \
-       '.theme.colors.background = $bg' \
-       "$qs_config_file" > "$qs_config_file.tmp" &&
-    mv "$qs_config_file.tmp" "$qs_config_file"
-  fi
 
   log_success "Niri config updated successfully"
 }

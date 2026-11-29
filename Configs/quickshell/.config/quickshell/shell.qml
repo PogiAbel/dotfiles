@@ -1,18 +1,9 @@
-import QtQuick
-import QtQuick.Layouts
 import Quickshell
-import Quickshell.Wayland
-import "./modules/bar/"
-import "./modules/common/"
-import "./services/"
+import qs.bar
 
-ShellRoot{
-    LazyLoader{
-        active: true
-        component: Bar{
-            position: Types.stringToPosition(Config.data.bar.position)
-            size: Config.data.bar.size
-            color: Config.data.theme.colors.background
-        }
+ShellRoot {
+    Variants {
+        model: Quickshell.screens
+        Bar {}
     }
 }

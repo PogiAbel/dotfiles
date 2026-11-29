@@ -9,8 +9,9 @@ swayidle
 qt5-wayland
 qt6-wayland
 # bar / launcher / notifications
-waybar
 quickshell
+upower
+power-profiles-daemon
 rofi
 mako
 libnotify
@@ -50,5 +51,6 @@ ttf-nerd-fonts-symbols
 # build tools (themes, AUR)
 git
 base-devel
+cmake
 curl
 unzip

@@ -1,7 +1,7 @@
 // Startup Applications
 spawn-sh-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &"
 spawn-at-startup "awww-daemon"
-spawn-at-startup "waybar"
+spawn-at-startup "qs"
 spawn-at-startup "sh" "-c" "vicinae server &"
 spawn-at-startup "xwayland-satellite"
 // lock before every suspend (lid close is suspend via logind); -w waits until gtklock is up
@@ -199,9 +199,7 @@ binds {
     MOD+P                               { spawn-sh "pgrep -x hyprpicker >/dev/null || hyprpicker"; }
 
     // Application Restarts
-    MOD+ALT+W                           { spawn "sh" "-c" "pgrep -x waybar >/dev/null && killall waybar || waybar &"; }
-    // use with toggle in waybar (doens't restart if not running)
-    // MOD+ALT+W                           { spawn "killall" "-SIGUSR1" "waybar"; }
+    MOD+ALT+W                           hotkey-overlay-title="Toggle Bar: quickshell" { spawn-sh "pkill -x qs || qs -d"; }
 }
 
 // Layout Settings
@@ -218,12 +216,12 @@ layout {
 
     focus-ring {
         width 5
-        active-color "#A9B7BD"
+        active-color "#CDD6F4"
     }
 
     insert-hint {
         off
-        color "#030E14"
+        color "#1E1E2E"
     }
 
     struts {}
