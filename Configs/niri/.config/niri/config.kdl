@@ -4,6 +4,8 @@ spawn-at-startup "awww-daemon"
 spawn-at-startup "waybar"
 spawn-at-startup "sh" "-c" "vicinae server &"
 spawn-at-startup "xwayland-satellite"
+// lock before every suspend (lid close is suspend via logind); -w waits until gtklock is up
+spawn-at-startup "swayidle" "-w" "before-sleep" "gtklock -d"
 
 // General Settings
 prefer-no-csd
@@ -11,7 +13,7 @@ screenshot-path "~/Pictures/Screenshots/%Y-%m-%d %H-%M-%S.png"
 
 output "eDP-1" {
     mode "3840x2400@60.004"
-    scale  3.5
+    scale  2
 }
 
 input {
@@ -52,22 +54,14 @@ layer-rule {
     place-within-backdrop true
 }
 
-switch-events {
-    lid-close {
-        spawn "sh" "-c" "pgrep gtklock || gtklock"
-    }
-}
-
 binds {
     // Shortcuts Panel
     MOD+SHIFT+ESCAPE                    { show-hotkey-overlay; }
     MOD+SHIFT+E                         { quit; }
 
     // Application Shortcuts
-    MOD+ALT+RETURN                          hotkey-overlay-title="Open Terminal: alacritty" { spawn-sh "alacritty"; }
     MOD+RETURN                      hotkey-overlay-title="Open Terminal: kitty" { spawn-sh "kitty"; }
     MOD+ALT+B                           hotkey-overlay-title="Open Secondary Browser: qutebrowser" { spawn-sh "qutebrowser"; }
-    MOD+SHIFT+Q                         hotkey-overlay-title="Lock Screen: gtklock" { spawn-sh "gtklock"; }
     MOD+A                               hotkey-overlay-title="Open App Launcher: vicinae" { spawn-sh "vicinae toggle"; }
     MOD+B                               hotkey-overlay-title="Open Browser: firefox" { spawn-sh "firefox"; }
     MOD+E                               hotkey-overlay-title="File Manager: Dolphin" { spawn-sh "dolphin"; }
@@ -81,10 +75,10 @@ binds {
     XF86MonBrightnessDown               allow-when-locked=true { spawn-sh "brightnessctl s 25-"; }
     XF86AudioMute                       allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
     XF86AudioMicMute                    allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
-    XF86AudioNext                       allow-when-locked=true { spawn-sh "mediactl next_track"; }
-    XF86AudioPause                      allow-when-locked=true { spawn-sh "mediactl play_pause"; }
-    XF86AudioPlay                       allow-when-locked=true { spawn-sh "mediactl play_pausse"; }
-    XF86AudioPrev                       allow-when-locked=true { spawn-sh "mediactl prev_track"; }
+    XF86AudioNext                       allow-when-locked=true { spawn "playerctl" "next"; }
+    XF86AudioPause                      allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioPlay                       allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioPrev                       allow-when-locked=true { spawn "playerctl" "previous"; }
 
 
 
@@ -224,12 +218,12 @@ layout {
 
     focus-ring {
         width 5
-        active-color "#ADABAC"
+        active-color "#A9B7BD"
     }
 
     insert-hint {
         off
-        color "#161A17"
+        color "#030E14"
     }
 
     struts {}
@@ -288,6 +282,7 @@ window-rule {
 // File dialogs - Open/Save/Select
 window-rule {
     match title=r#".*(Open|Save|Select).*"#
+    exclude app-id=r#"^(firefox|org\.qutebrowser\.qutebrowser)$"#
     open-floating true
     default-column-width { proportion 0.0; }
     max-width 800
@@ -296,6 +291,7 @@ window-rule {
 
 window-rule {
     match title=r#".*File.*"#
+    exclude app-id=r#"^(firefox|org\.qutebrowser\.qutebrowser)$"#
     open-floating true
     default-column-width { proportion 0.0; }
     max-width 800
@@ -318,6 +314,7 @@ window-rule {
 // System dialogs
 window-rule {
     match title=r#".*(Dialog|Properties|Preferences|Settings|Rename).*"#
+    exclude app-id=r#"^(firefox|org\.qutebrowser\.qutebrowser)$"#
     open-floating true
 }
 
@@ -334,6 +331,7 @@ window-rule {
 
 window-rule {
     match title=r#".*Authentication.*"#
+    exclude app-id=r#"^(firefox|org\.qutebrowser\.qutebrowser)$"#
     open-floating true
 }
 

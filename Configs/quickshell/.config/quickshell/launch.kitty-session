@@ -1,0 +1,4 @@
+layout tall
+cd ~/.config/quickshell/
+launch --title "Editor" /usr/bin/nvim
+launch --title "Shell"

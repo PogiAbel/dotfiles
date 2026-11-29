@@ -1,0 +1,54 @@
+# compositor / session
+niri
+xwayland-satellite
+xdg-desktop-portal-gnome
+xdg-desktop-portal-gtk
+polkit-gnome
+gtklock
+swayidle
+qt5-wayland
+qt6-wayland
+# bar / launcher / notifications
+waybar
+quickshell
+rofi
+mako
+libnotify
+# shell / terminal / tui
+fish
+starship
+kitty
+neovim
+yazi
+fastfetch
+eza
+dust
+bottom
+# theming (theme-sync.sh, bgselector.sh)
+jq
+imagemagick
+ffmpeg
+glib2
+# hardware / media keys
+brightnessctl
+wireplumber
+pipewire-pulse
+pavucontrol
+playerctl
+bluez
+bluez-utils
+hyprpicker
+# apps bound in niri
+firefox
+qutebrowser
+dolphin
+zathura
+zathura-pdf-mupdf
+# fonts
+ttf-jetbrains-mono-nerd
+ttf-nerd-fonts-symbols
+# build tools (themes, AUR)
+git
+base-devel
+curl
+unzip

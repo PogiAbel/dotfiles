@@ -1,0 +1,6 @@
+tuckr
+vicinae-bin
+wallust
+awww-git
+niri-switch
+niripwmenu

@@ -1,0 +1,13 @@
+{
+  "theme": {
+    "colors": {
+      "background": "#030E14"
+    },
+    "font": {
+      "family": "Barlow Medium"
+    },
+    "fontMono": {
+      "family": "Iosevka Term ss08"
+    }
+  }
+}
