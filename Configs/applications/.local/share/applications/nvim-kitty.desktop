@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Neovim
+GenericName=Text Editor
+Comment=Edit text files in Neovim (kitty)
+Icon=nvim
+TryExec=nvim
+# Terminal=true is not used: there is no xdg-terminal-exec, and Dolphin would pick konsole
+Exec=kitty -e nvim %F
+Terminal=false
+Categories=Utility;TextEditor;
+MimeType=text/plain;
+NoDisplay=true

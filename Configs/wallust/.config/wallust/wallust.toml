@@ -65,3 +65,11 @@ mako = { src = 'mako', dst = '~/.config/mako/config' }
 zathurarc = { src = 'zathurarc', dst = '~/.config/zathura/zathurarc' }
 
 vicinae = { src = 'vicinae.toml', dst = '~/.local/share/vicinae/themes/wallust.toml'}
+# Firefox via the Pywalfox extension: `pywalfox update` reads ~/.cache/wal/colors.json but only the numbered
+# colors (background = color0, text = color15, accents = color1/color2), so this template remaps them to the
+# same roles noctalia uses (surface = background, on_surface = foreground, primary = color4, secondary = color2)
+pywalfox = { src = 'pywalfox.json', dst = '~/.cache/wal/colors.json' }
+# Qt apps (Dolphin): qt6ct palette (QT_QPA_PLATFORMTHEME=qt6ct in niri) + KDE color groups in kdeglobals,
+# which KDE apps read for view/selection colors. kdeglobals is not in the repo (KDE apps write to it too).
+qt6ct = { src = 'qt6ct.conf', dst = '~/.config/qt6ct/colors/wallust.conf' }
+kdeglobals = { src = 'kdeglobals', dst = '~/.config/kdeglobals' }

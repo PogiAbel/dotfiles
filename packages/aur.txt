@@ -4,3 +4,4 @@ wallust
 awww-git
 niri-switch
 niripwmenu
+python-pywalfox

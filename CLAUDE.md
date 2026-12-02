@@ -24,6 +24,8 @@
 - theme-sync writes `~/.config/noctalia/lockscreen-wallpaper.toml` (`[lockscreen] wallpaper = <awww image>`, not in
   the repo; noctalia merges every *.toml in its config dir) on every wallpaper change, even same theme.
   `wallpaper = ""` would reuse noctalia's own (disabled) wallpaper layer: black lock screen.
+- Qt/Dolphin: niri sets `QT_QPA_PLATFORMTHEME=qt6ct` (Fusion); wallust writes the qt6ct palette
+  (`qt6ct/colors/wallust.conf`) and `~/.config/kdeglobals` (KDE color groups, untracked); theme-sync seds qt6ct `icon_theme`.
 - theme-sync seds niri `focus-ring active-color` (foreground) and `insert-hint color` (background).
 - Generated color files show up in `git status` after every wallpaper change; that is expected.
 
@@ -36,6 +38,10 @@
 ## niri / system
 - niri starts `noctalia`, awww, vicinae, xwayland-satellite. Noctalia locks before suspend
   (`[lockscreen] lock_before_suspend`, lid = suspend); lock manually with `noctalia msg session lock`.
+- File manager is Dolphin only: nautilus removed with `pacman -Rdd` (hard dep of xdg-desktop-portal-gnome);
+  `Configs/xdg-desktop-portal/.../niri-portals.conf` routes FileChooser to the GTK portal.
+- Text files open in nvim via `nvim-kitty.desktop` (`Configs/applications`, `kitty -e nvim`):
+  `scripts/nvim-default.sh` sets it default for text/* + sub-classes of text/plain + aliases (not HTML) in `~/.config/mimeapps.list`.
 - Title-only window rules exclude firefox/qutebrowser (page titles triggered `max-width`).
 - Run `niri validate` after editing `config.kdl`.
 - Hardware: eDP-1 3840x2400 scale 2, `intel_backlight`, CPU temp = hwmon named `coretemp`,

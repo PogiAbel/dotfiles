@@ -37,6 +37,18 @@ cp -a "$HOME/.config" "$backup" # tuckr -f overwrites conflicts; keep the origin
 echo "    old ~/.config backed up to $backup"
 tuckr add -f -y '*'
 
+echo "==> Firefox theming (Pywalfox native host; Firefox here uses ~/.config/mozilla)"
+pywalfox install
+mkdir -p ~/.config/mozilla/native-messaging-hosts
+ln -sf ~/.mozilla/native-messaging-hosts/pywalfox.json ~/.config/mozilla/native-messaging-hosts/pywalfox.json
+
+echo "==> File manager: Dolphin only"
+# niri -> xdg-desktop-portal-gnome hard-depends on nautilus; the file chooser portal is switched to GTK
+# in Configs/xdg-desktop-portal, so nautilus can go
+pacman -Q nautilus > /dev/null 2>&1 && sudo pacman -Rdd --noconfirm nautilus libnautilus-extension
+xdg-mime default org.kde.dolphin.desktop inode/directory
+~/.config/scripts/nvim-default.sh # text files open in nvim (kitty)
+
 echo "==> Services and shell"
 systemctl --user enable low-battery-notify.service
 [[ "$SHELL" == */fish ]] || chsh -s /usr/bin/fish

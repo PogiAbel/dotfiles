@@ -1,9 +1,9 @@
 * {
-    background:     #0A152B;
-    background-alt: #5F6C85;
-    foreground:     #B2BED8;
-    selected:       #EB6B8F;
-    border:         #EB6B8F;
-    active:         #A66693;
-    urgent:         #5470A8;
+    background:     #1E1E2E;
+    background-alt: #585B70;
+    foreground:     #CDD6F4;
+    selected:       #89B4FA;
+    border:         #89B4FA;
+    active:         #A6E3A1;
+    urgent:         #F38BA8;
 }

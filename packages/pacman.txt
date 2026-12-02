@@ -17,6 +17,7 @@ fish
 starship
 kitty
 neovim
+tree-sitter-cli
 yazi
 fastfetch
 eza
@@ -40,6 +41,7 @@ hyprpicker
 firefox
 qutebrowser
 dolphin
+qt6ct
 zathura
 zathura-pdf-mupdf
 # fonts

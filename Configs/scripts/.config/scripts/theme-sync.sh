@@ -574,6 +574,10 @@ set_icon_theme() {
     log_warn "Failed to set icon theme, gsettings may not be available"
   }
 
+  # Qt apps (Dolphin) take their icon theme from qt6ct, not gsettings
+  local -r qt6ct_conf="$HOME/.config/qt6ct/qt6ct.conf"
+  [[ -f "$qt6ct_conf" ]] && sed -i "s/^icon_theme=.*/icon_theme=$icon_theme/" "$qt6ct_conf"
+
   log_success "Icon theme set to: $icon_theme"
 }
 
@@ -728,6 +732,24 @@ update_noctalia_theme() {
   log_success "Noctalia colors updated"
 }
 
+update_firefox_theme() {
+  local -r variation="$1"
+
+  # Pywalfox (python-pywalfox + the Pywalfox Firefox extension) themes Firefox from ~/.cache/wal/colors.json,
+  # which wallust writes (template "pywalfox"). The extension must be installed for the update to land.
+  if ! command -v pywalfox > /dev/null 2>&1; then
+    log_warn "pywalfox not found, skipping Firefox theme update"
+    return
+  fi
+
+  local mode="dark"
+  [[ "$variation" == "light" ]] && mode="light"
+
+  pywalfox "$mode" > /dev/null 2>&1 || log_warn "Failed to set pywalfox $mode mode"
+  pywalfox update > /dev/null 2>&1 || log_warn "Failed to update Firefox colors (is the Pywalfox extension installed?)"
+  log_success "Firefox colors updated"
+}
+
 update_noctalia_wallpaper() {
   local -r wallpaper_path="$1"
   local -r lock_file="$HOME/.config/noctalia/lockscreen-wallpaper.toml"
@@ -804,6 +826,8 @@ main() {
     else
       log_warn "noctalia not found, skipping bar/notification theme update"
     fi
+
+    update_firefox_theme "$wallpaper_variation"
 
     save_theme_state "$detected_theme" "$wallpaper_variation"
 
