@@ -1,11 +1,8 @@
 // Startup Applications
-spawn-sh-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &"
 spawn-at-startup "awww-daemon"
-spawn-at-startup "qs"
+spawn-at-startup "noctalia"
 spawn-at-startup "sh" "-c" "vicinae server &"
 spawn-at-startup "xwayland-satellite"
-// lock before every suspend (lid close is suspend via logind); -w waits until gtklock is up
-spawn-at-startup "swayidle" "-w" "before-sleep" "gtklock -d"
 
 // General Settings
 prefer-no-csd
@@ -199,7 +196,7 @@ binds {
     MOD+P                               { spawn-sh "pgrep -x hyprpicker >/dev/null || hyprpicker"; }
 
     // Application Restarts
-    MOD+ALT+W                           hotkey-overlay-title="Toggle Bar: quickshell" { spawn-sh "pkill -x qs || qs -d"; }
+    MOD+ALT+W                           hotkey-overlay-title="Toggle Bar: noctalia" { spawn-sh "pkill -x noctalia || noctalia -d"; }
 }
 
 // Layout Settings

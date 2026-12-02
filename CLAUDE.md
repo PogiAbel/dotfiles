@@ -6,8 +6,11 @@
 - New package: create `Configs/<pkg>/.config/<pkg>/...`, then `tuckr add <pkg>` (it prints harmless
   "No such file" errors; check with `readlink -e`).
 - `install.sh`: fresh-install bootstrap (pacman + paru lists in `packages/`, GTK/icon themes,
-  qml-niri plugin v0.2.0 → `/usr/lib/qt6/qml/Niri`, backup `~/.config`, `tuckr add -f '*'`, services, fish).
+  backup `~/.config`, `tuckr add -f '*'`, services, fish).
   Keep `packages/pacman.txt` / `aur.txt` in sync when adding dependencies (desktop packages only).
+- `system/` holds files that live outside `$HOME` (not tuckr): `system/sddm/catppuccin-glass` is the
+  SDDM login theme (Qt6 QML), installed by `sudo system/sddm/install.sh`; preview with
+  `sddm-greeter-qt6 --test-mode --theme system/sddm/catppuccin-glass`.
 - Originally based on saatvik333/niri-dotfiles (`~/.dotfiles-sevens`, now only a backup).
 
 ## Theming pipeline
@@ -15,23 +18,24 @@
 - Wallpapers in `Pictures/Wallpapers/<Theme>/<Dark|Light>/`; `custom/` always regenerates colors from the image.
 - wallust **generates** kitty `colors.conf`, mako `config`, rofi colors, zathurarc, vicinae, gtk colors:
   edit `Configs/wallust/.config/wallust/templates/*` AND the generated file (or the change is lost on next wallpaper).
+- theme-sync builds `~/.config/noctalia/palettes/wallust.json` (Noctalia palette v2) from
+  `~/.cache/wallust/colors.json` with jq, then `noctalia msg theme-mode-set dark|light` +
+  `color-scheme-set custom wallust` (re-setting the same name reloads the file; it is gitignored).
+- theme-sync writes `~/.config/noctalia/lockscreen-wallpaper.toml` (`[lockscreen] wallpaper = <awww image>`, not in
+  the repo; noctalia merges every *.toml in its config dir) on every wallpaper change, even same theme.
+  `wallpaper = ""` would reuse noctalia's own (disabled) wallpaper layer: black lock screen.
 - theme-sync seds niri `focus-ring active-color` (foreground) and `insert-hint color` (background).
 - Generated color files show up in `git status` after every wallpaper change; that is expected.
 
-## Quickshell bar (`Configs/quickshell/.config/quickshell`, replaced waybar)
-- `shell.qml` → `bar/Bar.qml` per screen. Singletons in root: `Theme` (reads `~/.cache/wallust/colors.json`
-  live; use `Theme.colors[n]`, `Theme.icon(codepoint)`, `Theme.pick(icons, 0..1)`), `NiriIpc` (qml-niri),
-  `Popups` (only one menu open; toggles mako mode `bar-menu` → notifications move bottom-right).
-- Shared widgets in `bar/`: `Module` (bar item), `Tooltip` (hover popup), `Popup` (click menu: full-screen
-  transparent layer below the bar, since niri has no popup focus grab), `Slider`, `Toggle`, `MenuRow`, `Label`.
-- Style: square corners, JetBrainsMono Nerd Font Propo 16px, bar height 40, colors only from `Theme`.
-- **New QML files need a quickshell restart** (MOD+ALT+W twice, or `pkill -x qs; qs -d`); edits hot-reload.
-- Test without clicking: copy config to scratchpad, inject `Timer { running: true; interval: 1500;
-  onTriggered: menu.open = true }`, run `timeout 5 qs -p <copy>/shell.qml`, screenshot with `grim`.
-  Check runtime errors with `qs log`.
+## Noctalia (`Configs/noctalia/.config/noctalia/config.toml`, replaced the custom quickshell bar)
+- Provides bar, notifications and polkit agent (`[shell] polkit_agent = true`); mako/polkit-gnome are not started.
+- `[wallpaper] enabled = false`: awww owns the wallpaper. Settings-UI changes go to the state-dir
+  `settings.toml`, not this file. Validate with `noctalia config validate <file>`, reload with `noctalia msg config-reload`.
+- Control from niri binds with `noctalia msg ...` (see `noctalia msg --help`). MOD+ALT+W toggles it.
 
 ## niri / system
-- niri starts `qs`, awww, vicinae, xwayland-satellite, `swayidle -w before-sleep "gtklock -d"` (lid = suspend).
+- niri starts `noctalia`, awww, vicinae, xwayland-satellite. Noctalia locks before suspend
+  (`[lockscreen] lock_before_suspend`, lid = suspend); lock manually with `noctalia msg session lock`.
 - Title-only window rules exclude firefox/qutebrowser (page titles triggered `max-width`).
 - Run `niri validate` after editing `config.kdl`.
 - Hardware: eDP-1 3840x2400 scale 2, `intel_backlight`, CPU temp = hwmon named `coretemp`,
@@ -44,4 +48,3 @@
 
 ## Open items
 - Untested by real input: Bluetooth pairing (agent), Wi-Fi password field keyboard focus.
-- `waybar` package still installed; `~/.dotfiles-sevens` can be deleted.

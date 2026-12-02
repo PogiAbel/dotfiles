@@ -3,6 +3,12 @@
   "logo": {
     // "source": "$HOME/.config/fastfetch/logo.txt",
     "source": "$HOME/.config/fastfetch/cat.png",
+    // Size the image in text cells, not pixels, so it looks the same on every
+    // monitor/scale (a 735px PNG drawn 1:1 was huge at scale 1, small at scale 2).
+    "type": "kitty-direct",
+    "width": 26,
+    "height": 13,
+    "preserveAspectRatio": true,
     "color": {
       "1": "black",
       "2": "red",
@@ -14,8 +20,9 @@
       "8": "white"
     },
     "padding": {
-      "left": 4,
-      "right": 2
+      "top": 1,
+      "left": 2,
+      "right": 3
     }
   },
   "display": {
@@ -46,7 +53,6 @@
     },
     {
       "type": "packages",
-      "format": "{} (pacman)",
       "key": "Pkgs  ",
       "keyColor": "35"
     },

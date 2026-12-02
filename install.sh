@@ -31,14 +31,6 @@ theme ~/.themes/Rosepine-Dark-Moon Fausto-Korpsvart/Rose-Pine-GTK-Theme themes -
 theme ~/.themes/Osaka-Dark-Solarized Fausto-Korpsvart/Osaka-GTK-Theme themes --libadwaita --tweaks solarized macos
 theme ~/.icons/Colloid vinceliuice/Colloid-icon-theme . -d "$HOME/.icons" --scheme all --bold
 
-echo "==> Installing qml-niri plugin (niri IPC for quickshell)"
-qml_dir=/usr/lib/qt6/qml
-if [[ ! -e "$qml_dir/Niri/qmldir" ]]; then
-  git clone --depth=1 --branch v0.2.0 https://github.com/imiric/qml-niri "$tmp/qml-niri"
-  cmake -S "$tmp/qml-niri" -B "$tmp/qml-niri/build" && make -C "$tmp/qml-niri/build" -j"$(nproc)"
-  sudo cp -r "$tmp/qml-niri/build/Niri" "$qml_dir/"
-fi
-
 echo "==> Linking dotfiles"
 backup="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
 cp -a "$HOME/.config" "$backup" # tuckr -f overwrites conflicts; keep the originals

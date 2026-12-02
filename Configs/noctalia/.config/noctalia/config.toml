@@ -1,0 +1,31 @@
+[shell]
+polkit_agent = true
+
+# awww draws the wallpaper (MOD+W -> bgselector.sh -> theme-sync.sh); keep noctalia's layer off
+[wallpaper]
+enabled = false
+
+# noctalia's lock screen replaces gtklock/swayidle: it holds a logind delay inhibitor and locks on PrepareForSleep
+# Glossy background: the current wallpaper, blurred and tinted with the palette's surface color. The image
+# path comes from ~/.config/noctalia/lockscreen-wallpaper.toml (written by theme-sync, not in the repo);
+# wallpaper = "" would reuse noctalia's own wallpaper layer, which is off, so the background would be black.
+# Colors come from the wallust palette (color-scheme custom/wallust), so they follow every theme change.
+[lockscreen]
+lock_before_suspend = true
+blurred_desktop = false
+blur_intensity = 0.75
+tint_color = "surface"
+tint_intensity = 0.35
+
+# vim-style navigation in panels/launcher/clipboard (bare letters stay free for the filter box)
+[keybinds]
+up    = ["Up", "Ctrl+k"]
+down  = ["Down", "Ctrl+j"]
+left  = ["Left", "Ctrl+h"]
+right = ["Right", "Ctrl+l"]
+delete = ["Delete", "Ctrl+d"]
+
+# bar: no launcher (search), wallpaper or clipboard icons (vicinae on MOD+A, clipboard on MOD+V)
+[bar.default]
+start = ["workspaces"]
+end = ["media", "tray", "notifications", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]

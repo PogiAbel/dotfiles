@@ -4,16 +4,13 @@ xwayland-satellite
 xdg-desktop-portal-gnome
 xdg-desktop-portal-gtk
 polkit-gnome
-gtklock
-swayidle
 qt5-wayland
 qt6-wayland
-# bar / launcher / notifications
-quickshell
+# bar / launcher / notifications (noctalia = bar, notifications, polkit agent)
+noctalia
 upower
 power-profiles-daemon
 rofi
-mako
 libnotify
 # shell / terminal / tui
 fish

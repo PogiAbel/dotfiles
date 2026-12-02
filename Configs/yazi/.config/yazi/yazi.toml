@@ -61,3 +61,6 @@ rules = [
 
 [mgr]
 show_hidden = true
+
+[preview]
+wrap = "yes"
