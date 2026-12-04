@@ -8,18 +8,11 @@ spawn-at-startup "xwayland-satellite"
 prefer-no-csd
 screenshot-path "~/Pictures/Screenshots/%Y-%m-%d %H-%M-%S.png"
 
-output "eDP-1" {
-    mode "3840x2400@60.004"
-    scale  2
-}
-
 input {
     keyboard {
         xkb {
-            layout "hu,us"
             options "caps:escape,grp:win_space_toggle"
         }
-        numlock
     }
 
     touchpad {
@@ -405,9 +398,9 @@ environment {
 
     // CLUTTER Applications
     CLUTTER_BACKEND "wayland"
-
-    // Performance
-    VDPAU_DRIVER "va_gl"
-    LIBVA_DRIVER_NAME "iHD"
 }
 
+// Per-machine settings (outputs, keyboard layout): tracked only on the laptop/desktop branches
+include optional=true "machine.kdl"
+// Wallpaper colors written by scripts/theme-sync.sh (gitignored); overrides the defaults above
+include optional=true "colors.kdl"

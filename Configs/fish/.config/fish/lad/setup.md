@@ -6,10 +6,12 @@ Be short. If a question has a typo, map it to the tools below (e.g. "notcua" = n
 
 ## System
 - OS: CachyOS (Arch-based), kernel `linux-cachyos`. Bootloader: GRUB (`/boot` vfat).
-- Hardware (this desktop): Intel i3-12100F (4c/8t), 16 GB RAM, NVIDIA GTX 1070 (proprietary driver).
-- Monitors: HDMI-A-1 LG Ultrawide 2560x1080, DVI-D-2 Samsung T24D391 1920x1080 (scale 1).
-  The dotfiles are shared with a ThinkPad laptop (eDP-1 3840x2400 scale 2), so `config.kdl` has an eDP-1 block.
-- Disks: sda 112G btrfs (subvols `/`, `/home`, `/var/*`, snapper snapshots), sdb 1.8T btrfs, sdc 954G NTFS.
+- Two machines, dotfiles git branches `desktop` and `laptop` (shared base `main`); `git branch --show-current` tells which.
+- Desktop: Intel i3-12100F (4c/8t), 16 GB RAM, NVIDIA GTX 1070 (proprietary driver).
+  Monitors: HDMI-A-1 LG Ultrawide 2560x1080, DVI-D-2 Samsung T24D391 1920x1080 (scale 1).
+- Laptop: ThinkPad, Intel graphics, eDP-1 3840x2400 scale 2.
+- Per-machine niri settings (outputs, keyboard layout) are in `~/.config/niri/machine.kdl`, included by `config.kdl`.
+- Desktop disks: sda 112G btrfs (subvols `/`, `/home`, `/var/*`, snapper snapshots), sdb 1.8T btrfs, sdc 954G NTFS.
 - Audio: PipeWire + WirePlumber (`wpctl`). Network: NetworkManager (`nmcli`, `nmtui`). Firewall: ufw.
 
 ## Desktop
@@ -91,7 +93,7 @@ Keybind syntax: `MOD+X hotkey-overlay-title="..." { spawn-sh "cmd"; }` inside `b
 - Files: yazi (TUI), dolphin (GUI). PDF: zathura. Browser: firefox, qutebrowser.
 - CLI: paru (AUR), rg, fd, fzf, bat (also the man pager), eza, dust, btop, jq, fastfetch, uv/cargo, git.
 - Wayland: wl-copy/wl-paste, hyprpicker, brightnessctl, playerctl.
-- Services (user): low-battery-notify, pipewire, wireplumber, gnome-keyring.
+- Services (user): pipewire, wireplumber, gnome-keyring; desktop also weir, laptop also low-battery-notify.
 
 ## Common tasks
 - Update the system: `update` (paru -Syu). Clean the cache: `paccache -rk2`, `cleanup`.

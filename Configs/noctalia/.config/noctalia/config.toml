@@ -61,4 +61,4 @@ delete = ["Delete", "Ctrl+d"]
 # bar: no launcher (search), wallpaper or clipboard icons (vicinae on MOD+A, clipboard on MOD+V)
 [bar.default]
 start = ["workspaces"]
-end = ["media", "tray", "notifications", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
+end = ["media", "tray", "notifications", "network", "bluetooth", "volume", "brightness", "control-center", "session"]

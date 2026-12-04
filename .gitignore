@@ -1,1 +1,9 @@
 Configs/noctalia/.config/noctalia/palettes/
+# Generated per machine from the wallpaper (wallust templates / theme-sync.sh)
+Configs/kitty/.config/kitty/colors.conf
+Configs/mako/.config/mako/config
+Configs/rofi/.config/rofi/colors/wallust.rasi
+Configs/zathura/.config/zathura/zathurarc
+Configs/qt6ct/.config/qt6ct/colors/wallust.conf
+Configs/niri/.config/niri/colors.kdl
+Configs/noctalia/.config/noctalia/lockscreen-wallpaper.toml

@@ -1,4 +1,14 @@
-# Dotfiles context (CachyOS + niri, ThinkPad laptop)
+# Dotfiles context (CachyOS + niri; ThinkPad laptop + NVIDIA desktop)
+
+## Branches (one per machine)
+- `main` = shared base, never checked out on a machine. `laptop` and `desktop` branch from it.
+- Shared change: commit on `main`, then `git checkout laptop && git merge main` (same for `desktop`).
+  Machine-only change: commit on that machine's branch. Never merge `laptop`/`desktop` into `main` or each other.
+- niri: `config.kdl` (shared) ends with `include optional=true "machine.kdl"`; `machine.kdl` exists only on the
+  branches (outputs, xkb `layout`, numlock, GPU env). laptop: eDP-1, `us,hu`, Intel VA-API env. desktop: `hu,us`, numlock.
+- laptop only: low-battery-notify (script + user service, enabled in install.sh), noctalia/fastfetch battery widget.
+- desktop only: `weir.service` (user, linked by tuckr), `system/boot`, `system/mounts`, `system/numlock`.
+- `fish/lad/setup.md` (context for the `lad` fish function) is shared and describes both machines.
 
 ## Layout
 - Repo lives at `~/.config/dotfiles` (tuckr requires this path). `Configs/<pkg>/` mirrors `$HOME`;
@@ -6,19 +16,19 @@
 - New package: create `Configs/<pkg>/.config/<pkg>/...`, then `tuckr add <pkg>` (it prints harmless
   "No such file" errors; check with `readlink -e`).
 - `install.sh`: fresh-install bootstrap (pacman + paru lists in `packages/`, GTK/icon themes,
-  backup `~/.config`, `tuckr add -f '*'`, services, fish).
+  backup `~/.config`, `tuckr add -f '*'`, services, fish). Run it from the machine's branch.
   Keep `packages/pacman.txt` / `aur.txt` in sync when adding dependencies (desktop packages only).
 - `system/` holds files that live outside `$HOME` (not tuckr): `system/sddm/catppuccin-glass` is the
   SDDM login theme (Qt6 QML), installed by `sudo system/sddm/install.sh`; preview with
   `sddm-greeter-qt6 --test-mode --theme system/sddm/catppuccin-glass`.
-- `system/mounts/install.sh` (sudo) adds fstab entries: "1,8 HDD" btrfs → `/mnt/HDD`, "Games" NTFS (ntfs3) → `/mnt/Games`,
+- desktop: `system/mounts/install.sh` (sudo) adds fstab entries: "1,8 HDD" btrfs → `/mnt/HDD`, "Games" NTFS (ntfs3) → `/mnt/Games`,
   both `nofail` so boot never hangs on a missing drive.
 - `system/bluetooth/install.sh` (sudo) sets `[Policy] AutoEnable=false` in `/etc/bluetooth/main.conf`:
   BT is unpowered at boot but the adapter stays (not rfkill), so noctalia can turn it on.
-- `system/boot/install.sh` (sudo): early KMS for the NVIDIA desktop GPU (`MODULES+=(nvidia ...)` drop-in, rebuilds
+- desktop: `system/boot/install.sh` (sudo): early KMS for the NVIDIA desktop GPU (`MODULES+=(nvidia ...)` drop-in, rebuilds
   via `limine-mkinitcpio`). Without it plymouth (simpledrm) hangs on the nvidia-drm handover, `plymouth-quit`
   times out after 20s and SDDM (After=plymouth-quit) shows up ~26s after boot.
-- NumLock on at boot: niri `keyboard { numlock }`; `system/numlock/install.sh` (sudo) writes
+- desktop: NumLock on at boot: niri `keyboard { numlock }` in `machine.kdl`; `system/numlock/install.sh` (sudo) writes
   `/etc/sddm.conf.d/20-numlock.conf` (`Numlock=on`) and a `getty@.service.d` drop-in running `setleds -D +num`.
 - Originally based on saatvik333/niri-dotfiles (`~/.dotfiles-sevens`, now only a backup).
 
@@ -35,8 +45,10 @@
   `wallpaper = ""` would reuse noctalia's own (disabled) wallpaper layer: black lock screen.
 - Qt/Dolphin: niri sets `QT_QPA_PLATFORMTHEME=qt6ct` (Fusion); wallust writes the qt6ct palette
   (`qt6ct/colors/wallust.conf`) and `~/.config/kdeglobals` (KDE color groups, untracked); theme-sync seds qt6ct `icon_theme`.
-- theme-sync seds niri `focus-ring active-color` (foreground) and `insert-hint color` (background).
-- Generated color files show up in `git status` after every wallpaper change; that is expected.
+- theme-sync writes niri `colors.kdl` (focus-ring active-color = foreground, insert-hint color = background),
+  included last by `config.kdl`.
+- Generated color files (kitty, mako, rofi, zathura, qt6ct palette, niri `colors.kdl`) are gitignored: they differ
+  per machine. A fresh install has none until the first MOD+W wallpaper pick.
 
 ## Noctalia (`Configs/noctalia/.config/noctalia/config.toml`, replaced the custom quickshell bar)
 - Provides bar, notifications and polkit agent (`[shell] polkit_agent = true`); mako/polkit-gnome are not started.
@@ -57,7 +69,7 @@
   `scripts/nvim-default.sh` sets it default for text/* + sub-classes of text/plain + aliases (not HTML) in `~/.config/mimeapps.list`.
 - Title-only window rules exclude firefox/qutebrowser (page titles triggered `max-width`).
 - Run `niri validate` after editing `config.kdl`.
-- Hardware: eDP-1 3840x2400 scale 2, `intel_backlight`, CPU temp = hwmon named `coretemp`,
+- laptop hardware: eDP-1 3840x2400 scale 2, `intel_backlight`, CPU temp = hwmon named `coretemp`,
   rfkill `tpacpi_bluetooth_sw` soft-block removes the BT adapter entirely, power-profiles-daemon.
 - Prompt: starship, paw symbol U+F1B0 (green ok / red error).
 
