@@ -50,6 +50,7 @@ xdg-mime default org.kde.dolphin.desktop inode/directory
 ~/.config/scripts/nvim-default.sh # text files open in nvim (kitty)
 
 echo "==> Services and shell"
+systemctl --user enable low-battery-notify.service
 [[ "$SHELL" == */fish ]] || chsh -s /usr/bin/fish
 
 echo "==> Done. Log out, pick niri at the login screen, then MOD+W to pick a wallpaper (generates the color files)."

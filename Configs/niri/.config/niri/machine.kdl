@@ -1,0 +1,18 @@
+// Laptop (ThinkPad, Intel graphics). Included by config.kdl.
+output "eDP-1" {
+    mode "3840x2400@60.004"
+    scale  2
+}
+
+input {
+    keyboard {
+        xkb {
+            layout "us,hu"
+        }
+    }
+}
+
+environment {
+    VDPAU_DRIVER "va_gl"
+    LIBVA_DRIVER_NAME "iHD"
+}
