@@ -1,0 +1,9 @@
+// Desktop (NVIDIA GTX 1070; HDMI-A-1 + DVI-D-2). Included by config.kdl.
+input {
+    keyboard {
+        xkb {
+            layout "hu,us"
+        }
+        numlock
+    }
+}
