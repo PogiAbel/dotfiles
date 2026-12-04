@@ -11,6 +11,15 @@
 - `system/` holds files that live outside `$HOME` (not tuckr): `system/sddm/catppuccin-glass` is the
   SDDM login theme (Qt6 QML), installed by `sudo system/sddm/install.sh`; preview with
   `sddm-greeter-qt6 --test-mode --theme system/sddm/catppuccin-glass`.
+- `system/mounts/install.sh` (sudo) adds fstab entries: "1,8 HDD" btrfs → `/mnt/HDD`, "Games" NTFS (ntfs3) → `/mnt/Games`,
+  both `nofail` so boot never hangs on a missing drive.
+- `system/bluetooth/install.sh` (sudo) sets `[Policy] AutoEnable=false` in `/etc/bluetooth/main.conf`:
+  BT is unpowered at boot but the adapter stays (not rfkill), so noctalia can turn it on.
+- `system/boot/install.sh` (sudo): early KMS for the NVIDIA desktop GPU (`MODULES+=(nvidia ...)` drop-in, rebuilds
+  via `limine-mkinitcpio`). Without it plymouth (simpledrm) hangs on the nvidia-drm handover, `plymouth-quit`
+  times out after 20s and SDDM (After=plymouth-quit) shows up ~26s after boot.
+- NumLock on at boot: niri `keyboard { numlock }`; `system/numlock/install.sh` (sudo) writes
+  `/etc/sddm.conf.d/20-numlock.conf` (`Numlock=on`) and a `getty@.service.d` drop-in running `setleds -D +num`.
 - Originally based on saatvik333/niri-dotfiles (`~/.dotfiles-sevens`, now only a backup).
 
 ## Theming pipeline
@@ -33,7 +42,11 @@
 - Provides bar, notifications and polkit agent (`[shell] polkit_agent = true`); mako/polkit-gnome are not started.
 - `[wallpaper] enabled = false`: awww owns the wallpaper. Settings-UI changes go to the state-dir
   `settings.toml`, not this file. Validate with `noctalia config validate <file>`, reload with `noctalia msg config-reload`.
+- Session-menu logout is overridden to `niri msg action quit --skip-confirmation`: noctalia's default
+  terminates the logind session, killing sddm-helper, and SDDM never restarts the greeter (black screen).
 - Control from niri binds with `noctalia msg ...` (see `noctalia msg --help`). MOD+ALT+W toggles it.
+- Vicinae `power:logout` gets the same override via `providers.power.entrypoints.logout.preferences.customProgram`
+  in `Configs/vicinae/.config/vicinae/settings.json`.
 
 ## niri / system
 - niri starts `noctalia`, awww, vicinae, xwayland-satellite. Noctalia locks before suspend

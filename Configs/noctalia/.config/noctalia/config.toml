@@ -1,6 +1,39 @@
 [shell]
 polkit_agent = true
 
+# Logout must quit niri cleanly: the default terminates the logind session, which kills SDDM's
+# sddm-helper too, and SDDM then never restarts the greeter (black screen). Array replaces the defaults.
+[[shell.session.actions]]
+action = "lock"
+command = ""
+shortcut = "1"
+variant = "default"
+
+[[shell.session.actions]]
+action = "logout"
+command = "niri msg action quit --skip-confirmation"
+shortcut = "2"
+variant = "default"
+
+[[shell.session.actions]]
+action = "lock_and_suspend"
+command = ""
+shortcut = "3"
+variant = "default"
+
+[[shell.session.actions]]
+action = "reboot"
+command = ""
+shortcut = "4"
+variant = "default"
+
+[[shell.session.actions]]
+action = "shutdown"
+command = ""
+shortcut = "5"
+variant = "destructive"
+
+
 # awww draws the wallpaper (MOD+W -> bgselector.sh -> theme-sync.sh); keep noctalia's layer off
 [wallpaper]
 enabled = false

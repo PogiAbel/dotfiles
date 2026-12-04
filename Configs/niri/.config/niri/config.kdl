@@ -16,9 +16,10 @@ output "eDP-1" {
 input {
     keyboard {
         xkb {
-            layout "us,hu"
+            layout "hu,us"
             options "caps:escape,grp:win_space_toggle"
         }
+        numlock
     }
 
     touchpad {

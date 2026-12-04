@@ -2,32 +2,32 @@
 
 [opener]
 play = [
-    { run = 'celluloid "$@"', orphan = true, for = "unix" },
+    { run = 'celluloid %s', orphan = true, for = "unix" },
 ]
 edit = [
-    { run = 'nvim "$@"', desc = "nvim", block = true, for = "unix" },
+    { run = 'nvim %s', desc = "nvim", block = true, for = "unix" },
 ]
 open = [
-    { run = 'xdg-open "$1"', desc = "Open", for = "unix" },
+    { run = 'xdg-open %s1', desc = "Open", for = "unix" },
 ]
 reveal = [
-    { run = 'xdg-open "$(dirname "$1")"', desc = "Reveal", for = "unix" },
-    { run = '''exiftool "$1"; echo "Press enter to exit"; read _''', block = true, desc = "Show EXIF", for = "unix" },
+    { run = 'xdg-open %d1', desc = "Reveal", for = "unix" },
+    { run = '''exiftool %s1; echo "Press enter to exit"; read _''', block = true, desc = "Show EXIF", for = "unix" },
 ]
 pdf = [
-    { run = 'zathura "$1"', desc = "Open with Zathura", for = "unix" },
+    { run = 'zathura %s1', desc = "Open with Zathura", for = "unix" },
 ]
 markdown = [
-    { run = 'glow "$1"', desc = "View with glow", for = "unix" },
+    { run = 'glow %s1', desc = "View with glow", for = "unix" },
 ]
 extract = [
-    { run = '7z x "$1"', block = true, desc = "Extract with 7z", for = "unix" },
+    { run = '7z x %s1', block = true, desc = "Extract with 7z", for = "unix" },
 ]
 view_archive = [
-    { run = 'if [ -f "$1" ]; then case "$1" in *.tar) tar tf "$1" ;; *.zip) unzip -l "$1" ;; *.rar) unrar l "$1" ;; *.7z) 7z l "$1" ;; esac; echo "Press enter to exit"; read _; fi', block = true, desc = "View archive contents", for = "unix" },
+    { run = 'if [ -f %s1 ]; then case %s1 in *.tar) tar tf %s1 ;; *.zip) unzip -l %s1 ;; *.rar) unrar l %s1 ;; *.7z) 7z l %s1 ;; esac; echo "Press enter to exit"; read _; fi', block = true, desc = "View archive contents", for = "unix" },
 ]
 ebook = [
-    { run = 'ebook-viewer "$1"', desc = "Open with ebook-viewer", for = "unix" },
+    { run = 'ebook-viewer %s1', desc = "Open with ebook-viewer", for = "unix" },
 ]
 
 [open]

@@ -29,6 +29,16 @@
                "/usr/share/applications"
             ]
          }
+      },
+      "power": {
+         "entrypoints": {
+            "logout": {
+               "preferences": {
+                  "customProgram": "niri msg action quit --skip-confirmation",
+                  "confirm": true
+               }
+            }
+         }
       }
    }
 }
