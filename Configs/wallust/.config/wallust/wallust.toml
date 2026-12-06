@@ -73,3 +73,5 @@ pywalfox = { src = 'pywalfox.json', dst = '~/.cache/wal/colors.json' }
 # which KDE apps read for view/selection colors. kdeglobals is not in the repo (KDE apps write to it too).
 qt6ct = { src = 'qt6ct.conf', dst = '~/.config/qt6ct/colors/wallust.conf' }
 kdeglobals = { src = 'kdeglobals', dst = '~/.config/kdeglobals' }
+# Dolphin's KColorSchemeManager resolves ColorScheme=Wallust to this file; if it is missing it falls back to Breeze.
+kdecolors = { src = 'kdeglobals', dst = '~/.local/share/color-schemes/Wallust.colors' }
