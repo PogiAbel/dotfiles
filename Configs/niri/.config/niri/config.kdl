@@ -184,6 +184,10 @@ binds {
     // MOD+W                               { toggle-column-tabbed-display; }
 
     // Utils
+    MOD+V                               hotkey-overlay-title="Clipboard History: noctalia" { spawn-sh "noctalia msg panel-toggle clipboard"; }
+    MOD+SHIFT+V                         hotkey-overlay-title="Clear Clipboard History: noctalia" { spawn-sh "noctalia msg clipboard-clear && noctalia msg notification-show 'Clipboard' 'History cleared'"; }
+    MOD+N                               hotkey-overlay-title="Dismiss Notifications: noctalia" { spawn-sh "noctalia msg notification-clear-active"; }
+    MOD+SHIFT+N                         hotkey-overlay-title="Open Latest Notification: noctalia" { spawn-sh "noctalia msg notification-invoke-latest"; }
     MOD+S                               { screenshot; }
     MOD+SHIFT+S                         { screenshot-screen write-to-disk=true; }
     MOD+CTRL+S                          { screenshot-window write-to-disk=true; }
