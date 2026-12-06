@@ -3,6 +3,10 @@
 Name=Wallust
 ColorScheme=Wallust
 
+# KColorSchemeManager (Dolphin) reads the scheme name from here; empty means Breeze Light.
+[UiSettings]
+ColorScheme=Wallust
+
 [KDE]
 widgetStyle=Fusion
 
