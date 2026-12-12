@@ -8,6 +8,8 @@ input {
     keyboard {
         xkb {
             layout "us,hu"
+            // Repeated from config.kdl: a duplicate input block here can replace it and drop the toggle
+            options "caps:escape,grp:win_space_toggle"
         }
     }
 }
