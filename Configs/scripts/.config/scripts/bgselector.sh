@@ -107,7 +107,9 @@ while read -r img; do
 done < "$CACHE_INDEX" > "$rofi_input"
 
 # Show rofi and get selection
-selected=$(rofi -dmenu -show-icons -config "$HOME/.config/rofi/bgselector/style.rasi" < "$rofi_input")
+# laptop: 1920px logical width fits 5 columns; 7 forced costly per-frame thumbnail scaling
+selected=$(rofi -dmenu -show-icons -config "$HOME/.config/rofi/bgselector/style.rasi" \
+    -theme-str 'listview{columns:5;} element-icon{size:320px 524px;}' < "$rofi_input")
 rm "$rofi_input"
 
 # Apply wallpaper
