@@ -576,7 +576,7 @@ set_icon_theme() {
 
   # Qt apps (Dolphin) take their icon theme from qt6ct, not gsettings
   local -r qt6ct_conf="$HOME/.config/qt6ct/qt6ct.conf"
-  [[ -f "$qt6ct_conf" ]] && sed -i "s/^icon_theme=.*/icon_theme=$icon_theme/" "$qt6ct_conf"
+  [[ -f "$qt6ct_conf" ]] && sed -i --follow-symlinks "s/^icon_theme=.*/icon_theme=$icon_theme/" "$qt6ct_conf"
 
   log_success "Icon theme set to: $icon_theme"
 }
