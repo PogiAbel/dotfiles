@@ -60,7 +60,7 @@ delete = ["Delete", "Ctrl+d"]
 
 # bar: no launcher (search), wallpaper or clipboard icons (vicinae on MOD+A, clipboard on MOD+V)
 [bar.default]
-start = ["workspaces"]
+start = ["date", "workspaces"]
 end = ["media", "tray", "notifications", "network", "bluetooth", "volume", "brightness", "control-center", "session"]
 
 # Home tiles (max 6): defaults minus caffeine, plus Local AI (plugin abel/localai in ~/.local/share/noctalia/plugins/localai;
@@ -77,3 +77,9 @@ type = "nightlight"
 type = "notification"
 [[control_center.shortcuts]]
 type = "power_profile"
+
+# far-left date (overrides the built-in "date" clock widget); click opens the control center calendar tab
+[widget.date]
+type = "clock"
+format = "{:%Y-%m-%d}"
+actions = { left = "panel-toggle control-center calendar" }
