@@ -62,3 +62,18 @@ delete = ["Delete", "Ctrl+d"]
 [bar.default]
 start = ["workspaces"]
 end = ["media", "tray", "notifications", "network", "bluetooth", "volume", "brightness", "control-center", "session"]
+
+# Home tiles (max 6): defaults minus caffeine, plus Local AI (plugin abel/localai in ~/.local/share/noctalia/plugins/localai;
+# click opens its panel, right-click starts/stops). Listing any tile replaces the default set.
+[[control_center.shortcuts]]
+type = "abel/localai:toggle"
+[[control_center.shortcuts]]
+type = "wifi"
+[[control_center.shortcuts]]
+type = "bluetooth"
+[[control_center.shortcuts]]
+type = "nightlight"
+[[control_center.shortcuts]]
+type = "notification"
+[[control_center.shortcuts]]
+type = "power_profile"
