@@ -188,6 +188,7 @@ binds {
     MOD+SHIFT+V                         hotkey-overlay-title="Clear Clipboard History: noctalia" { spawn-sh "noctalia msg clipboard-clear && noctalia msg notification-show 'Clipboard' 'History cleared'"; }
     MOD+N                               hotkey-overlay-title="Dismiss Notifications: noctalia" { spawn-sh "noctalia msg notification-clear-active"; }
     MOD+SHIFT+N                         hotkey-overlay-title="Open Latest Notification: noctalia" { spawn-sh "noctalia msg notification-invoke-latest"; }
+    MOD+Delete                          hotkey-overlay-title="Power Menu: noctalia" { spawn-sh "noctalia msg panel-toggle session"; }
     MOD+S                               { screenshot; }
     MOD+SHIFT+S                         { screenshot-screen write-to-disk=true; }
     MOD+CTRL+S                          { screenshot-window write-to-disk=true; }
