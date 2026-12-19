@@ -2,7 +2,6 @@
 spawn-at-startup "awww-daemon"
 spawn-at-startup "noctalia"
 spawn-at-startup "sh" "-c" "vicinae server &"
-spawn-at-startup "xwayland-satellite"
 
 // General Settings
 prefer-no-csd
@@ -54,6 +53,8 @@ binds {
     MOD+RETURN                      hotkey-overlay-title="Open Terminal: kitty" { spawn-sh "kitty"; }
     MOD+ALT+B                           hotkey-overlay-title="Open Secondary Browser: qutebrowser" { spawn-sh "qutebrowser"; }
     MOD+A                               hotkey-overlay-title="Open App Launcher: vicinae" { spawn-sh "vicinae toggle"; }
+    MOD+D                               hotkey-overlay-title="Live dictation (press again to stop)" { spawn "/home/abel/.local/bin/dictate-live"; }
+    MOD+SHIFT+D                         hotkey-overlay-title="Dictate, typed at the end: voxtype" { spawn "voxtype" "record" "toggle"; }
     MOD+B                               hotkey-overlay-title="Open Browser: firefox" { spawn-sh "firefox"; }
     MOD+E                               hotkey-overlay-title="File Manager: Dolphin" { spawn-sh "dolphin"; }
     MOD+ALT+E                           hotkey-overlay-title="File Manager: Yazi" { spawn-sh "yazi"; }
@@ -170,6 +171,8 @@ binds {
     MOD+CTRL+C                          { center-visible-columns; }
     MOD+BRACKETLEFT                     { set-column-width "-10%"; }
     MOD+BRACKETRIGHT                    { set-column-width "+10%"; }
+    MOD+ODOUBLEACUTE                    { set-column-width "-10%"; } // hu layout: key in the US [ spot
+    MOD+UACUTE                          { set-column-width "+10%"; } // hu layout: key in the US ] spot
     MOD+SHIFT+BRACKETLEFT               { set-window-height "-10%"; }
     MOD+SHIFT+BRACKETRIGHT              { set-window-height "+10%"; }
 
@@ -189,6 +192,7 @@ binds {
     MOD+N                               hotkey-overlay-title="Control Center: noctalia" { spawn-sh "noctalia msg panel-toggle control-center"; }
     MOD+ALT+N                           hotkey-overlay-title="Dismiss Notifications: noctalia" { spawn-sh "noctalia msg notification-clear-active"; }
     MOD+SHIFT+N                         hotkey-overlay-title="Open Latest Notification: noctalia" { spawn-sh "noctalia msg notification-invoke-latest"; }
+    MOD+I                               hotkey-overlay-title="Local AI: noctalia" { spawn-sh "noctalia msg panel-toggle abel/localai:panel"; }
     MOD+Delete                          hotkey-overlay-title="Power Menu: noctalia" { spawn-sh "noctalia msg panel-toggle session"; }
     MOD+S                               { screenshot; }
     MOD+SHIFT+S                         { screenshot-screen write-to-disk=true; }
@@ -377,7 +381,6 @@ window-rule {
 
 // Environment Variables
 environment {
-    DISPLAY ":0"
     ELECTRON_OZONE_PLATFORM_HINT "auto"
     XDG_SESSION_TYPE "wayland"
     XDG_CURRENT_DESKTOP "niri"
